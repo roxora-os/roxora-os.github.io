@@ -187,9 +187,13 @@ def imager_release():
     pre-release, or before there is one the newest pre-release. A
     pre-release newer than the release offered rides along as "beta", so
     the page can mention it. Only assets that download from its own
-    releases are kept. None when there is no release yet."""
+    releases are kept. None when there is no release yet.
+
+    The pre-release tagged ci is not a beta: it is the rolling, untested
+    build of main that the Release workflow replaces on every push, and
+    it is left out here."""
     batch = get_json("https://api.github.com/repos/%s/releases?per_page=20" % IMAGER, api=True)
-    published = [r for r in batch if not r.get("draft")]
+    published = [r for r in batch if not r.get("draft") and r.get("tag_name") != "ci"]
     if not published:
         return None
     stable = next((r for r in published if not r.get("prerelease")), None)
