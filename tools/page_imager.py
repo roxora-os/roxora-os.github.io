@@ -239,12 +239,24 @@ def other_ways():
     return '<div class="pf-v6-c-card"><div class="pf-v6-c-card__body"><div class="folds">%s</div></div></div>' % "\n".join([
         fold("Install script, macOS and Linux", content(
             "<p>The script picks the package for the system, checks it against the SHA-256 "
-            "GitHub publishes for it and installs it.</p>") + copy_block(INSTALL_SCRIPT, "the command"),
+            "GitHub publishes for it and installs the newest release.</p>")
+            + copy_block(INSTALL_SCRIPT, "the command")
+            + content("<p>For the newest beta instead, run it with <code>BETA=1</code>:</p>")
+            + copy_block(INSTALL_SCRIPT.replace("| sh", "| BETA=1 sh"), "the command"),
             fid="install-script", search="Install script"),
         fold("Homebrew, macOS", copy_block(
             "brew trust gahingwoo/tap\nbrew install --cask gahingwoo/tap/roxora-imager", "the commands")
-            + content("<p>Update with <code>brew upgrade --cask roxora-imager</code>; the app "
-                      "does not update itself.</p>"), fid="homebrew", search="Homebrew"),
+            + content("<p>When a new version is out the app offers it and runs Homebrew for you "
+                      "once you confirm. <code>brew upgrade --cask roxora-imager</code> does the "
+                      "same by hand.</p>"
+                      "<p><code>gahingwoo/tap/roxora-imager@nightly</code> is the newest build of "
+                      "main instead, untested. The two casks conflict: uninstall one before you "
+                      "install the other.</p>"), fid="homebrew", search="Homebrew"),
+        fold("Roxora's desktop images", content(
+            "<p>Roxora Imager is installed on Roxora's desktop images, from Roxora's apt "
+            "repository, and updates with the rest of the system:</p>")
+            + copy_block("sudo apt update && sudo apt full-upgrade", "the command"),
+            fid="roxora-desktop", search="Roxora's desktop images"),
         fold("In the browser, nothing to install", content(
             "<p>The same app runs in Chrome or Edge at %s. A browser cannot open a disk, so it "
             "writes a board's eMMC or SPI flash over USB only, not an SD card in the "
