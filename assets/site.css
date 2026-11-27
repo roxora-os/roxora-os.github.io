@@ -1166,3 +1166,7 @@ html.pf-v6-theme-dark .imager-shot--dark { display: block; }
 @media (max-width: 74.99rem) {
   :target, .fold[id] { scroll-margin-top: calc(var(--masthead-h, 4.5rem) + var(--pf-t--global--spacer--md)); }
 }
+.imager-feature .pf-v6-c-card__title-text .pf-v6-c-label { margin-inline-start: var(--pf-t--global--spacer--sm); vertical-align: 0.15em; }
+.imager-feature .pf-v6-c-content p .pf-v6-c-label { vertical-align: 0.1em; }
+.imager-later { margin: 0; color: var(--pf-t--global--text--color--subtle); }
+.imager-later .pf-v6-c-label { vertical-align: 0.1em; }

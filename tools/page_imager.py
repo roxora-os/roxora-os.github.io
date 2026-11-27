@@ -27,8 +27,8 @@ one it is the newest beta. A newer beta is mentioned, not offered.
 import json
 import re
 
-from markup import (IMAGER_REPO, SITE, beta_label, button, code_block, content, date,
-                    empty_state, esc, fold, landing_head, landing_part, landing_sheet, link, size)
+from markup import (IMAGER_REPO, SITE, beta_label, code_block, content, date, empty_state, esc,
+                    fold, label, landing_head, landing_part, landing_sheet, link, size)
 
 # Roxora Imager's packages: (system, name, [(architecture key, its name,
 # [(format, file name pattern)])]). The first format of an architecture is
@@ -53,14 +53,73 @@ PLATFORMS = [
 ]
 INSTALL_SCRIPT = "curl -fsSL https://raw.githubusercontent.com/roxora-os/imager/main/install.sh | sh"
 
+# What the app does, by what a visitor wants to do. Each is (title, since,
+# [(since, finished HTML)]): since is the first version of Roxora Imager
+# that has the card or the sentence, or None for every version on offer.
+# What the offered release does not have yet carries a "From <version>"
+# label, and the label goes away by itself once a release of that version
+# is the one offered, so the page needs no edit when it ships.
 FEATURES = [
-    ("Download and check", "Lists the Roxora images for your board, downloads the one you "
-     "choose and checks it against the SHA-256 the release publishes."),
-    ("Write and read back", "Writes it to an SD card or USB drive in this computer, then reads "
-     "the card back and compares it, so a bad card shows before the board does."),
-    ("Write the board over USB", "With the board in Maskrom mode on its USB-C port, writes its "
-     "eMMC, SPI flash or SD card directly, and the U-Boot a board needs in its SPI flash."),
+    ("Download and check", None, [
+        (None, "Lists the Roxora images for your board, newest release first, downloads the one "
+         "you choose and checks it against the SHA-256 the release publishes. An image the "
+         "release carries in parts is joined for you."),
+        (None, "An image file you already have works too: .img, or compressed with xz, gzip or "
+         "bzip2. A file from a Roxora release is recognised and checked against it."),
+    ]),
+    ("Write and read back", None, [
+        (None, "Writes an SD card or USB drive in this computer, then reads it back and compares "
+         "it, so a bad card shows before the board does."),
+        (None, "On Linux it can also write a built-in disk, such as a board's eMMC, NVMe drive "
+         "or SD card slot, once <strong>Show internal disks</strong> is on. A disk the running "
+         "system uses is never offered."),
+    ]),
+    ("Write the board over USB", None, [
+        (None, "With the board in Maskrom mode on its USB-C port, writes its eMMC, SPI flash or "
+         "SD card directly, and the U-Boot a board needs in its SPI flash."),
+        ("0.2.0", "It also writes a vendor's Rockchip <code>update.img</code>, a factory firmware "
+         "package, to the eMMC as RKDevTool's Upgrade Firmware does. Not yet tried on a board."),
+    ]),
+    ("Save as an image file", "0.2.0", [
+        (None, "Saves the uncompressed .img in a folder you choose, for Ventoy or a virtual "
+         "machine, checked as a write is."),
+        (None, "A board image boots only on its board. The generic RK3576 UEFI image needs an "
+         "arm64 UEFI machine, such as QEMU with UEFI firmware or UTM on a Mac with Apple "
+         "silicon. None of them boots on an x86 PC."),
+    ]),
+    ("English and Chinese", "0.2.0", [
+        (None, "The app is in English and Simplified Chinese. It follows the system language "
+         "until you pick one with the globe in its masthead or in Settings."),
+    ]),
+    ("Updates", None, [
+        (None, "Looks for a new version once a day and installs it when you say so, in the way "
+         "it was installed: Homebrew, the installer or the Linux package."),
+        (None, "On Roxora's desktop images it is already there, and new versions come with the "
+         "system's updates from Roxora's apt repository."),
+        ("0.2.0", "Settings chooses what is offered: <strong>Stable</strong>, "
+         "<strong>Prerelease</strong> for the betas too, or <strong>CI</strong>, the untested "
+         "build of main."),
+    ]),
 ]
+# The rolling, untested build of main (roxora-os/imager docs/release.md).
+CI_RELEASE = IMAGER_REPO + "/releases/tag/ci"
+
+
+def version_key(tag):
+    """v0.1.10 as (0, 1, 10); a beta (0.2.0-beta.1) sorts before its
+    release, so it does not count as having what the release has."""
+    core, _, suffix = tag.lstrip("v").partition("-")
+    nums = tuple(int(n) if n.isdigit() else 0 for n in core.split("."))
+    return nums + ((0,) if suffix else (1,))
+
+
+def pending(since, rel):
+    """True when the offered release does not have what came in since."""
+    return bool(since) and version_key(rel["tag"]) < version_key(since)
+
+
+def since_label(since):
+    return label("From %s" % since, outline=True)
 
 
 def packages(assets):
@@ -112,21 +171,43 @@ def hero(rel, pkgs):
            json.dumps(offer, separators=(",", ":")).replace("</", "<\\/")))
 
 
-def picture():
-    """The app, light or dark with the page. Screenshots from Roxora
-    Imager's own CI (the screenshots artifact of roxora-os/imager)."""
+def picture(rel):
+    """The app, light or dark with the page, beside what it does.
+    Screenshots from Roxora Imager's own CI (the screenshots artifact of
+    roxora-os/imager)."""
     alt = ("Roxora Imager at its Destination step: write to an SD card or USB drive, or to the "
            "board's storage over USB, with the drives it found listed below.")
     imgs = "".join(
         '<img class="imager-shot imager-shot--%s" src="/assets/imager/roxora-imager-destination-%s.webp" '
         'width="1100" height="760" alt="%s" loading="lazy">' % (t, t, esc(alt) if t == "light" else "")
         for t in ("light", "dark"))
-    cards = "".join(
-        '<div class="pf-v6-c-card pf-m-compact imager-feature">'
-        '<div class="pf-v6-c-card__title"><h3 class="pf-v6-c-card__title-text">%s</h3></div>'
-        '<div class="pf-v6-c-card__body">%s</div></div>' % (esc(t), esc(b)) for t, b in FEATURES)
+    cards = []
+    later = set()
+    for title, since, lines in FEATURES:
+        tag = ""
+        if pending(since, rel):
+            later.add(since)
+            tag = " " + since_label(since)
+        body = []
+        for line_since, text in lines:
+            if pending(line_since, rel):
+                later.add(line_since)
+                text = since_label(line_since) + " " + text
+            body.append("<p>%s</p>" % text)
+        cards.append(
+            '<div class="pf-v6-c-card pf-m-compact imager-feature">'
+            '<div class="pf-v6-c-card__title"><h3 class="pf-v6-c-card__title-text">%s%s</h3></div>'
+            '<div class="pf-v6-c-card__body">%s</div></div>' % (esc(title), tag, content("".join(body))))
+    note = ""
+    if later:
+        first = min(later, key=version_key)
+        note = ('<p class="imager-later">%s: what comes with Roxora Imager %s, which is not out '
+                'yet; %s is the newest release. Until then the %s has it, untested, as does the '
+                'nightly Homebrew cask.</p>'
+                % (since_label(first), esc(first), esc(rel["tag"].lstrip("v")),
+                   link(CI_RELEASE, "CI build")))
     return ('<div class="imager-about"><figure class="imager-figure">%s</figure>'
-            '<div class="imager-features">%s</div></div>' % (imgs, cards))
+            '<div class="imager-features">%s</div>%s</div>' % (imgs, "".join(cards), note))
 
 
 def downloads(rel, pkgs):
@@ -226,7 +307,7 @@ def render(rel):
     pkgs = packages(rel["assets"])
     return landing_sheet("Roxora Imager", [
         landing_part("what", "Roxora Imager", hero(rel, pkgs), "landing-part--hero"),
-        landing_part("about", "What it does", landing_head("about", "What it does") + picture()),
+        landing_part("about", "What it does", landing_head("about", "What it does") + picture(rel)),
         landing_part("downloads", "Downloads", landing_head(
             "downloads", "Downloads", ("All releases", IMAGER_REPO + "/releases")) + downloads(rel, pkgs)),
         landing_part("install", "Other ways to install",
