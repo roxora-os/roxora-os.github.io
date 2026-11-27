@@ -45,9 +45,14 @@
   var arm = /aarch64|arm64|armv8/i.test(ua + ' ' + (navigator.platform || ''));
   show(system === 'macos' ? 'arm64' : system === 'windows' ? 'x64' : arm ? 'arm64' : 'x86_64');
   document.getElementById('imager-all').hidden = false;
-  if (uaData && uaData.getHighEntropyValues && system !== 'windows') {
+  // Windows on Arm says so only through the high-entropy hints; without
+  // them, or for a release with no arm64 build, it gets x64, which also
+  // runs there, emulated.
+  if (uaData && uaData.getHighEntropyValues) {
     uaData.getHighEntropyValues(['architecture']).then(function (v) {
-      if (v.architecture) show(v.architecture === 'arm' ? 'arm64' : 'x86_64');
+      if (!v.architecture) return;
+      if (system === 'windows') show(v.architecture === 'arm' && mine.arm64 ? 'arm64' : 'x64');
+      else show(v.architecture === 'arm' ? 'arm64' : 'x86_64');
     }, function () {});
   }
 })();

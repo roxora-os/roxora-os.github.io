@@ -37,7 +37,9 @@ from markup import (IMAGER_REPO, SITE, beta_label, button, code_block, content, 
 PLATFORMS = [
     ("windows", "Windows", [
         ("x64", "x64", [("Installer", r"-windows-x64-setup\.exe$"),
-                        ("Zip", r"-windows-x64\.zip$")])]),
+                        ("Zip", r"-windows-x64\.zip$")]),
+        ("arm64", "arm64", [("Installer", r"-windows-arm64-setup\.exe$"),
+                            ("Zip", r"-windows-arm64\.zip$")])]),
     ("macos", "macOS", [
         ("arm64", "Apple silicon", [("Disk image", r"-macos-arm64\.dmg$")]),
         ("x86_64", "Intel", [("Disk image", r"-macos-x86_64\.dmg$")])]),
