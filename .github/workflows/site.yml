@@ -50,6 +50,12 @@ jobs:
         run: python3 tools/fetch_upstream.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # A Chinese document older than its English source is a warning on
+      # the run, not a failure.
+      - name: Chinese documents against their English source
+        run: python3 tools/check_translations.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: python3 tools/build.py
       # A link that points nowhere is the one bug a static site can still ship,
       # so the build does not go out until every one of them resolves.
