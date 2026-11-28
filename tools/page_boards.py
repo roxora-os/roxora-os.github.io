@@ -19,8 +19,8 @@ Download page with the board already chosen.
 """
 
 import os_list
-from markup import (BUILD_REPO, EDK2_RK3576, UBUNTU, board_filter, button, card, esc, fold, kv, link,
-                    table)
+from markup import (BUILD_REPO, EDK2_RK3576, UBUNTU, T, board_filter, button, card, esc, fold, kv,
+                    link, table, board_name, vendor_name)
 
 # What a board needs before a Roxora image boots on it, and its maker's
 # documentation. Keep this in step with docs/install.md of roxora-os/build.
@@ -76,26 +76,27 @@ def board_fold(board, rows, downloadable):
         images.setdefault((r["release"], r["branch"]), []).append(r)
     trs = []
     for (release, branch), same in images.items():
-        cell = esc(", ".join(os_list.flavor_name(i) for i in same))
+        cell = esc(", ".join(T(os_list.flavor_name(i)) for i in same))
         trs.append([esc("Ubuntu " + ubuntu_short(release)), esc(branch), cell])
     note, docs = BOARD_NOTES.get(board, ("", None))
-    body = table("board-images", ["Ubuntu", "Kernel", "Images"], trs, [30, 20, None], stack="sm")
+    body = table("board-images", ["Ubuntu", T("Kernel"), T("Images")], trs, [30, 20, None], stack="sm")
     if note:
-        body += '<p class="board-note">%s</p>' % esc(note)
+        body += '<p class="board-note">%s</p>' % esc(T(note))
     actions = []
     if board in downloadable:
-        actions.append(button("/download/?board=%s" % board, "Download for this board", "secondary"))
+        actions.append(button("/download/?board=%s" % board, T("Download for this board"), "secondary"))
     else:
-        actions.append('<span class="meta">No image released yet.</span>')
+        actions.append('<span class="meta">%s</span>' % esc(T("No image released yet.")))
     if docs:
-        actions.append(link(*docs))
+        actions.append(link(docs[0], T(docs[1])))
     body += '<div class="board-actions">%s</div>' % "".join(actions)
     summary = ('<span class="board-row__name">%s</span>'
                '<span class="board-row__meta">%s, %s</span>'
                '<span class="board-row__images">Ubuntu %s</span>'
-               % (esc(b["name"]), esc(b["soc"].upper()), esc(b["vendor"]), esc(versions(rows))))
-    words = " ".join([b["name"], b["vendor"], b["soc"], board]).lower()
-    return fold(summary, body, fid=board, search=b["name"], cls="board-row",
+               % (esc(board_name(b["name"])), esc(b["soc"].upper()), esc(vendor_name(b["vendor"])),
+                  esc(versions(rows))))
+    words = " ".join(dict.fromkeys([b["name"], board_name(b["name"]), b["vendor"], b["soc"], board])).lower()
+    return fold(summary, body, fid=board, search=board_name(b["name"]), cls="board-row",
                 extra='data-vendor="%s" data-filter="%s"' % (esc(b["vendor"]), esc(words)))
 
 
@@ -107,17 +108,17 @@ def render(boards, downloadable):
         vendors[rows[0]["vendor"]] = vendors.get(rows[0]["vendor"], 0) + 1
     folds = '<div class="folds" data-filter-list>%s</div>' % "\n".join(
         board_fold(board, rows, downloadable) for board, rows in grouped.items())
-    out = [card("boards", "Supported boards", board_filter(vendors, folds), rail=False)]
-    out.append(card("about-status", "What the words mean", kv([
-        ("Images", "Command line images have no desktop. GNOME images start Ubuntu's GNOME "
+    out = [card("boards", T("Supported boards"), board_filter(vendors, folds), rail=False)]
+    out.append(card("about-status", T("What the words mean"), kv([
+        (T("Images"), T("Command line images have no desktop. GNOME images start Ubuntu's GNOME "
          "desktop: the minimal one is Ubuntu's <code>ubuntu-desktop-minimal</code> (the "
          "desktop, Firefox and the basic tools), the other the full "
-         "<code>ubuntu-desktop</code> with the office and media applications."),
-        ("Kernel", "Armbian's kernel branch. <code>edge</code> follows recent mainline "
+         "<code>ubuntu-desktop</code> with the office and media applications.")),
+        (T("Kernel"), T("Armbian's kernel branch. <code>edge</code> follows recent mainline "
          "kernels and is the default; <code>vendor</code> is Rockchip's own kernel (Linux "
-         "6.1), for what only that kernel drives. %s" % link(
-             "/faq/#which-kernel-do-the-images-use", "Which kernel to pick")),
-        ("Source", "This list is %s in the build repository." % link(
+         "6.1), for what only that kernel drives. %s") % link(
+             "/faq/#which-kernel-do-the-images-use", T("Which kernel to pick"))),
+        (T("Source"), T("This list is %s in the build repository.") % link(
             BUILD_REPO + "/blob/main/boards.conf", "boards.conf")),
     ]), rail=False))
     return "\n".join(out)
@@ -141,7 +142,7 @@ def home_cards(boards, downloadable):
             '<h3 class="pf-v6-c-card__title-text" id="%s">%s</h3></div></div></div>'
             '<div class="pf-v6-c-card__body">%s, %s</div>'
             '<div class="pf-v6-c-card__footer">Ubuntu %s</div></div></div>'
-            % (href, tid, tid, esc(b["name"]), esc(b["soc"].upper()), esc(b["vendor"]),
+            % (href, tid, tid, esc(board_name(b["name"])), esc(b["soc"].upper()), esc(vendor_name(b["vendor"])),
                esc(versions(rows))))
     # Three to a row from lg, two from md: the rows stay even and a short
     # list does not leave an empty column on a wide screen, as a gallery would.

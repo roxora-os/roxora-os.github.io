@@ -23,6 +23,11 @@
   if (!source || !boardCard) return;
   var data = JSON.parse(source.textContent);
   function $(id) { return document.getElementById(id); }
+  // The page's language: the words this file writes itself. The rest of
+  // the page, and the names in the data, come translated from the build.
+  var zh = document.documentElement.lang === 'zh-CN';
+  function t(en, cn) { return zh ? cn : en; }
+  var base = data.base || '';
 
   // The choices after the board, in the order they are asked. Each lists
   // its values with the default first, as the page's data has them.
@@ -44,11 +49,11 @@
     return data.boards.filter(function (b) { return b.id === id; })[0];
   }
   function nameOf(dim, value, pool) {
-    if (dim === 'release') { var r = release(value); return r.version + (r.beta ? ' beta' : ''); }
+    if (dim === 'release') { var r = release(value); return r.version + (r.beta ? t(' beta', ' 测试版') : ''); }
     if (dim === 'ubuntu') return data.ubuntus.filter(function (u) { return u[0] === value; })[0][1];
     if (dim === 'flavor') return data.flavors.filter(function (f) { return f[0] === value; })[0][1];
     var img = pool.filter(function (i) { return i.kernel === value; })[0];
-    return value + ', Linux ' + img.kernelVersion;
+    return value + t(', ', '，') + 'Linux ' + img.kernelVersion;
   }
 
   // ---- step 1: the board ----
@@ -65,7 +70,7 @@
       tr.querySelector('input').checked = on;
     });
     var b = board(id);
-    $('board-summary').textContent = b.name + ', ' + b.soc;
+    $('board-summary').textContent = b.name + t(', ', '，') + b.soc;
     collapseBoard(true);
     update();
     return true;
@@ -150,12 +155,16 @@
   function show(img) {
     var rel = release(img.release);
     var b = board(img.board);
-    $('dl-name').textContent = 'Roxora ' + rel.version + ' for ' + b.name;
-    $('dl-sub').textContent = 'Ubuntu ' + img.ubuntuName + ' (' + img.codename + '), ' +
-      img.flavorName + ', ' + img.kernel + ' kernel ' + img.kernelVersion;
+    $('dl-name').textContent = zh ? '适用于 ' + b.name + ' 的 Roxora ' + rel.version
+      : 'Roxora ' + rel.version + ' for ' + b.name;
+    $('dl-sub').textContent = zh
+      ? 'Ubuntu ' + img.ubuntuName + '（' + img.codename + '），' + img.flavorName + '，' +
+        img.kernel + ' 内核 ' + img.kernelVersion
+      : 'Ubuntu ' + img.ubuntuName + ' (' + img.codename + '), ' +
+        img.flavorName + ', ' + img.kernel + ' kernel ' + img.kernelVersion;
     var labels = $('dl-labels');
     labels.textContent = '';
-    if (rel.beta) labels.appendChild(label('Beta', 'pf-m-orange'));
+    if (rel.beta) labels.appendChild(label(t('Beta', '测试版'), 'pf-m-orange'));
     $('dl-beta').hidden = !rel.beta;
 
     $('dl-spi').hidden = !img.spi;
@@ -163,20 +172,23 @@
       link('dl-spi-link', img.spi.url, img.spi.file);
       $('dl-spi-size').textContent = img.spi.size;
       $('dl-spi-sha').textContent = img.spi.sha256;
-      link('dl-spi-more', '/boards/#' + img.board);
+      link('dl-spi-more', base + '/boards/#' + img.board);
     }
     $('dl-uefi').hidden = !img.uefi;
-    if (img.uefi) link('dl-uefi-more', '/boards/#' + img.board);
+    if (img.uefi) link('dl-uefi-more', base + '/boards/#' + img.board);
 
     // An image in parts has no file to download in one go: the button
     // leads to Roxora Imager, which joins the parts, and the parts are
     // listed for doing it by hand.
     var parts = img.parts || null;
-    link('dl-button', parts ? '/roxora-imager/' : img.url);
+    link('dl-button', parts ? base + '/roxora-imager/' : img.url);
     $('dl-button').classList.toggle('download-link', !parts);
-    $('dl-button-text').textContent = parts ? 'Download with Roxora Imager' : 'Download';
-    $('dl-size').textContent = img.size + ' to download' +
-      (parts ? ' in ' + parts.length + ' parts' : '') + ', ' + img.written + ' on the card';
+    $('dl-button-text').textContent = parts ? t('Download with Roxora Imager', '用 Roxora Imager 下载')
+      : t('Download', '下载');
+    $('dl-size').textContent = zh
+      ? '下载 ' + img.size + (parts ? '，分 ' + parts.length + ' 卷' : '') + '，写入后占 ' + img.written
+      : img.size + ' to download' + (parts ? ' in ' + parts.length + ' parts' : '') + ', ' +
+        img.written + ' on the card';
     $('dl-parts').hidden = !parts;
     $('dl-file').hidden = !!parts;
     $('dl-file-name').hidden = !parts;
@@ -207,7 +219,8 @@
       link('dl-file', img.url, img.file);
     }
     $('dl-sha').textContent = img.sha256;
-    $('dl-release').textContent = 'Roxora ' + rel.version + (rel.beta ? ' beta' : '') + ', ' + rel.date;
+    $('dl-release').textContent = 'Roxora ' + rel.version + (rel.beta ? t(' beta', ' 测试版') : '') +
+      t(', ', '，') + rel.date;
     link('dl-notes', rel.url);
     $('dl-verify-wrap').hidden = !img.verify;
     if (img.verify) link('dl-verify', img.verify);

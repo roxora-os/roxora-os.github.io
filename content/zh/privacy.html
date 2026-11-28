@@ -1,0 +1,56 @@
+<div class="section">
+<div class="pf-v6-c-card" id="summary" data-rail="概要">
+  <div class="pf-v6-c-card__title"><h2 class="pf-v6-c-card__title-text">概要</h2></div>
+  <div class="pf-v6-c-card__body"><div class="pf-v6-c-content">
+<p>网站和 Roxora Imager 都没有账户、访问统计或遥测，也都不设置 Cookie。Roxora Imager 会获取发布列表、你选择的映像和 Rockchip 的引导组件文件，全部来自 GitHub；它还会每天向 GitHub 询问一次是否有新版本，这项检查可以关闭。除了任何网络请求本身都会带上的信息，不会发送任何关于你或你电脑的信息。</p><p>下面所有地址都通过 HTTPS 获取。另一端服务器的运营者（GitHub，以及下载代理所用的 Cloudflare）会像任何网站服务器一样收到你的 IP 地址和请求内容，它们记录什么由它们自己的隐私政策说明。</p>
+<p class="meta">本页译自英文版，如有出入，以<a href="/privacy/" hreflang="en" lang="en">英文版</a>为准。</p>
+</div></div>
+</div>
+</div>
+<div class="section">
+<div class="pf-v6-c-card" id="website" data-rail="本网站">
+  <div class="pf-v6-c-card__title"><h2 class="pf-v6-c-card__title-text">本网站</h2></div>
+  <div class="pf-v6-c-card__body"><dl class="pf-v6-c-description-list pf-m-horizontal-on-sm kv">
+<div class="pf-v6-c-description-list__group"><dt class="pf-v6-c-description-list__term"><span class="pf-v6-c-description-list__text">托管</span></dt><dd class="pf-v6-c-description-list__description"><div class="pf-v6-c-description-list__text">本站由 GitHub Pages 提供。GitHub 对请求记录哪些信息，见 <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub 的隐私声明</a>。</div></dd></div>
+<div class="pf-v6-c-description-list__group"><dt class="pf-v6-c-description-list__term"><span class="pf-v6-c-description-list__text">从其他网站加载</span></dt><dd class="pf-v6-c-description-list__description"><div class="pf-v6-c-description-list__text">没有。字体、样式和脚本都由本站提供。</div></dd></div>
+<div class="pf-v6-c-description-list__group"><dt class="pf-v6-c-description-list__term"><span class="pf-v6-c-description-list__text">Cookie 和访问统计</span></dt><dd class="pf-v6-c-description-list__description"><div class="pf-v6-c-description-list__text">没有。不统计你的访问。</div></dd></div>
+<div class="pf-v6-c-description-list__group"><dt class="pf-v6-c-description-list__term"><span class="pf-v6-c-description-list__text">保存在浏览器中</span></dt><dd class="pf-v6-c-description-list__description"><div class="pf-v6-c-description-list__text">你选择的浅色或深色主题，保存在本地存储中，别无其他。</div></dd></div>
+<div class="pf-v6-c-description-list__group"><dt class="pf-v6-c-description-list__term"><span class="pf-v6-c-description-list__text">搜索</span></dt><dd class="pf-v6-c-description-list__description"><div class="pf-v6-c-description-list__text">在你的浏览器里运行，输入的内容不会发送到任何地方。</div></dd></div>
+</dl></div>
+</div>
+</div>
+<div class="section">
+<div class="pf-v6-c-card" id="imager" data-rail="Roxora Imager">
+  <div class="pf-v6-c-card__title"><h2 class="pf-v6-c-card__title-text">Roxora Imager</h2></div>
+  <div class="pf-v6-c-card__body"><div class="pf-v6-c-content">
+<p>桌面应用获取哪些内容、在什么时候获取：</p>
+</div><dl class="pf-v6-c-description-list pf-m-horizontal-on-sm kv pf-v6-u-mt-lg">
+<div class="pf-v6-c-description-list__group"><dt class="pf-v6-c-description-list__term"><span class="pf-v6-c-description-list__text">启动时</span></dt><dd class="pf-v6-c-description-list__description"><div class="pf-v6-c-description-list__text">从 <code>api.github.com</code> 获取 Roxora 的发布列表（roxora-os/build 的发布），并从 <code>github.com</code> 上的发布文件获取每个发布的 <code>roxora-catalog.json</code>。</div></dd></div>
+<div class="pf-v6-c-description-list__group"><dt class="pf-v6-c-description-list__term"><span class="pf-v6-c-description-list__text">写入映像时</span></dt><dd class="pf-v6-c-description-list__description"><div class="pf-v6-c-description-list__text">从 <code>github.com</code> 上 roxora-os/build 的发布获取你选择的映像，对 Radxa ROCK 4D 还有它的 SPI 引导程序映像；<code>github.com</code> 会把下载转交给 GitHub 的文件服务器。每个文件都与发布的 SHA-256 核对，并保存在应用的用户数据文件夹（<code>images/</code>）中。</div></dd></div>
+<div class="pf-v6-c-description-list__group"><dt class="pf-v6-c-description-list__term"><span class="pf-v6-c-description-list__text">第一次通过 USB 写入（Maskrom）</span></dt><dd class="pf-v6-c-description-list__description"><div class="pf-v6-c-description-list__text">从 <code>raw.githubusercontent.com/<wbr>rockchip-linux/<wbr>rkbin</code> 的固定提交获取 Rockchip 的引导组件文件，与固定的 SHA-256 校验值核对，并保存在用户数据文件夹（<code>loaders/</code>）中。</div></dd></div>
+<div class="pf-v6-c-description-list__group"><dt class="pf-v6-c-description-list__term"><span class="pf-v6-c-description-list__text">检查更新</span></dt><dd class="pf-v6-c-description-list__description"><div class="pf-v6-c-description-list__text">每天最多一次，从 <code>api.github.com</code> 获取 Roxora Imager 的最新发布。如果有新版本，应用会提示并链接到它的发布页面；它不会下载或安装任何东西。可以在应用的设置中关闭：<strong>Check for a new version once a day</strong>（每天检查一次新版本）。</div></dd></div>
+<div class="pf-v6-c-description-list__group"><dt class="pf-v6-c-description-list__term"><span class="pf-v6-c-description-list__text">链接</span></dt><dd class="pf-v6-c-description-list__description"><div class="pf-v6-c-description-list__text">应用中的链接只在你点击时才会在网页浏览器中打开。</div></dd></div>
+<div class="pf-v6-c-description-list__group"><dt class="pf-v6-c-description-list__term"><span class="pf-v6-c-description-list__text">保存在你的电脑上</span></dt><dd class="pf-v6-c-description-list__description"><div class="pf-v6-c-description-list__text">应用的设置（<code>settings.json</code>）、下载的映像和引导组件，都在应用的用户数据文件夹中。不会上传任何内容。</div></dd></div>
+</dl></div>
+</div>
+</div>
+<div class="section">
+<div class="pf-v6-c-card" id="imager-web" data-rail="浏览器中的 Roxora Imager">
+  <div class="pf-v6-c-card__title"><h2 class="pf-v6-c-card__title-text">浏览器中的 Roxora Imager</h2></div>
+  <div class="pf-v6-c-card__body"><div class="pf-v6-c-content">
+<p>网页版位于 <a href="https://roxora-os.github.io/imager/">roxora-os.github.io/imager</a>，和本站一样由 GitHub Pages 提供。它会获取：</p>
+</div><dl class="pf-v6-c-description-list pf-m-horizontal-on-sm kv pf-v6-u-mt-lg">
+<div class="pf-v6-c-description-list__group"><dt class="pf-v6-c-description-list__term"><span class="pf-v6-c-description-list__text">发布列表</span></dt><dd class="pf-v6-c-description-list__description"><div class="pf-v6-c-description-list__text">来自本站保存的目录文件副本（<code>roxora-os.github.io/<wbr>catalog/</code>），并与 <code>api.github.com</code> 的发布列表核对。</div></dd></div>
+<div class="pf-v6-c-description-list__group"><dt class="pf-v6-c-description-list__term"><span class="pf-v6-c-description-list__text">发布文件</span></dt><dd class="pf-v6-c-description-list__description"><div class="pf-v6-c-description-list__text">浏览器无法自己下载 GitHub 的发布文件。如果构建时配置了下载代理，文件会经由它获取：这是项目自己运行的 Cloudflare Worker，只提供 Roxora 的发布文件，自身不保留日志。否则需要你自己下载文件再选择它。目前发布的版本没有代理。</div></dd></div>
+<div class="pf-v6-c-description-list__group"><dt class="pf-v6-c-description-list__term"><span class="pf-v6-c-description-list__text">引导组件文件</span></dt><dd class="pf-v6-c-description-list__description"><div class="pf-v6-c-description-list__text">从 <code>raw.githubusercontent.com/<wbr>rockchip-linux/<wbr>rkbin</code> 的同一个固定提交获取，核对方式相同。</div></dd></div>
+</dl></div>
+</div>
+</div>
+<div class="section">
+<div class="pf-v6-c-card" id="contact" data-rail="问题">
+  <div class="pf-v6-c-card__title"><h2 class="pf-v6-c-card__title-text">问题</h2></div>
+  <div class="pf-v6-c-card__body"><div class="pf-v6-c-content">
+<p>请发邮件到 <a href="mailto:oss@gahingwoo.com">oss@gahingwoo.com</a>。网站和 Roxora Imager 的源代码都是公开的：<a href="https://github.com/roxora-os/roxora-os.github.io">roxora-os/roxora-os.github.io</a> 和 <a href="https://github.com/roxora-os/imager">roxora-os/imager</a>。</p>
+</div></div>
+</div>
+</div>

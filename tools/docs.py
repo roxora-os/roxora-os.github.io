@@ -19,7 +19,7 @@ import posixpath
 import re
 import sys
 
-from markup import BUILD_REPO, SITE, card, code_block, content, esc, kv, link
+from markup import BUILD_REPO, LANG_NOTE, SITE, T, card, code_block, content, esc, kv, link
 
 # Build repository documents for developers rather than for people installing
 # Roxora. They are listed after the others on the Docs page.
@@ -93,7 +93,20 @@ def render_doc(text, titles):
     labels = []
     for i, tok in enumerate(tokens):
         if tok.type == "heading_open":
-            tok.attrSet("id", slugify(tokens[i + 1].content, seen))
+            # A translated document keeps the English document's ids, so a
+            # link to /docs/install/#some-step works in both languages: its
+            # heading ends in {#some-step}.
+            inline = tokens[i + 1]
+            m = re.search(r"\s*\{#([\w-]+)\}\s*$", inline.content)
+            if m:
+                inline.content = inline.content[:m.start()]
+                last = inline.children[-1] if inline.children else None
+                if last is not None and last.type == "text":
+                    last.content = re.sub(r"\s*\{#[\w-]+\}\s*$", "", last.content)
+                seen.add(m.group(1))
+                tok.attrSet("id", m.group(1))
+            else:
+                tok.attrSet("id", slugify(inline.content, seen))
         elif tok.type == "thead_open":
             labels = []
         elif tok.type == "th_open":
@@ -190,16 +203,30 @@ def link_list(rows):
         for title, href, meta in rows])
 
 
-def render_docs_index(docs):
+def render_docs_index(docs, titles=None, names=None):
     """Guides for people using Roxora first, then the documents for
-    developers under their own heading, each with its one line."""
+    developers under their own heading, each with its one line. docs are
+    the build repository's; titles are those of the documents in the
+    language being rendered. A document not in it is listed under its
+    English title and marked as English."""
+    titles = titles if titles is not None else {slug: title for slug, title, _ in docs}
+    names = names or {}
+
     def rows(group):
-        return [(title, "/faq/" if slug == "faq" else "/docs/%s/" % slug,
-                 DOC_SUMMARY.get(slug, "")) for slug, title, _ in group]
+        out = []
+        for slug, title, _ in group:
+            href = "/faq/" if slug == "faq" else "/docs/%s/" % slug
+            if slug in titles:
+                out.append((titles[slug], href, T(DOC_SUMMARY[slug]) if slug in DOC_SUMMARY else "", ""))
+            else:
+                out.append((names.get(slug, title), href,
+                            T(DOC_SUMMARY[slug]) if slug in DOC_SUMMARY else "", "en"))
+        return out
 
     def listing(entries):
-        return kv([(link(href, title), esc(meta)) for title, href, meta in entries],
-                  term_html=True)
+        return kv([(link(href, title) + (' <span class="meta-inline">%s</span>' % esc(LANG_NOTE)
+                                          if lang else ""), esc(meta))
+                   for title, href, meta, lang in entries], term_html=True)
 
     def order(slug):
         return (GUIDE_ORDER.index(slug) if slug in GUIDE_ORDER else len(GUIDE_ORDER), slug)
@@ -208,11 +235,11 @@ def render_docs_index(docs):
     devs = [d for slug in DEV_DOCS for d in docs if d[0] == slug]
     out = []
     if users:
-        faq = [("FAQ", "/faq/", "Questions people ask about Roxora")] if any(
-            d[0] == "faq" for d in docs) else []
-        out.append(card("guides", "Guides", listing(rows(users) + faq)))
+        faq = [(T("FAQ"), "/faq/", T("Questions people ask about Roxora"),
+                "" if "faq" in titles else "en")] if any(d[0] == "faq" for d in docs) else []
+        out.append(card("guides", T("Guides"), listing(rows(users) + faq)))
     if devs:
-        out.append(card("developers", "For developers", listing(rows(devs))))
+        out.append(card("developers", T("For developers"), listing(rows(devs))))
     if not out:
-        out.append(card("documents", "Documents", content("<p>No documents yet.</p>")))
+        out.append(card("documents", T("Documents"), content("<p>%s</p>" % T("No documents yet."))))
     return "\n".join(out)

@@ -30,6 +30,26 @@ page's board step and the Boards page share one search and vendor filter
 `markup.py` holds the shared pieces of markup, `shell.py` the page shell and
 `docs.py` the rendering of the build repository's documents.
 
+## Languages
+
+The site is in English at `/` and in Simplified Chinese under `/zh/`. Every
+page is rendered once per language from the same generators; a page's
+links lead to the same language's copy, each page names its other language
+with `hreflang`, and the masthead has a switch to it. The download data
+(`/catalog/`, `os_list.json`) is shared.
+
+- The generators' words are keyed by their English text and translated in
+  `tools/zh_cn.py`, using the terms of Roxora Imager's own Chinese. A text
+  with no Chinese stops the build and is listed.
+- The fragments of `content/` have their Chinese in `content/zh/`.
+- Documents of the build repository that have been translated are in
+  `content/zh/docs/<slug>.md` (now `install.md` and `faq.md`); their
+  headings keep the English ids with `{#id}`, and each names the commit of
+  the English it was translated from. `tools/check_translations.py` warns
+  in CI when the English has changed since. A document without a
+  translation is in English only; the Chinese Docs page links it and says
+  so.
+
 ## Building locally
 
     pip install -r tools/requirements.txt

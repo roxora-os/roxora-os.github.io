@@ -1170,3 +1170,34 @@ html.pf-v6-theme-dark .imager-shot--dark { display: block; }
 .imager-feature .pf-v6-c-content p .pf-v6-c-label { vertical-align: 0.1em; }
 .imager-later { margin: 0; color: var(--pf-t--global--text--color--subtle); }
 .imager-later .pf-v6-c-label { vertical-align: 0.1em; }
+
+/* The Chinese site. Red Hat's fonts have no CJK glyphs, and PatternFly's
+   fallback list names Noto Sans JP before Noto Sans SC, which would draw
+   Chinese with Japanese glyph shapes: name the Simplified Chinese fonts of
+   each system first. Latin text keeps Red Hat's fonts. */
+html:lang(zh-CN) {
+  --pf-t--global--font--family--body: "Red Hat Text", "RedHatText", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --pf-t--global--font--family--heading: "Red Hat Display", "RedHatDisplay", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC",
+    sans-serif;
+}
+/* Chinese reads better with no italics and a little more line height. */
+html:lang(zh-CN) .pf-v6-c-content { --pf-v6-c-content--LineHeight: 1.75; }
+/* A Chinese title breaks between any two characters; keep the last line
+   from holding one alone. */
+html:lang(zh-CN) :is(.pf-v6-c-card__title-text, .pf-v6-c-title, .page-title) { text-wrap: pretty; }
+html:lang(zh-CN) em { font-style: normal; font-weight: var(--pf-t--global--font--weight--body--bold); }
+
+/* The language switch in the masthead: the globe and the other language's
+   name, in that language. */
+.lang-switch .pf-v6-c-button__text { white-space: nowrap; }
+.lang-short { display: none; }
+/* On a phone the masthead row has no room for "English" beside the search,
+   GitHub and theme buttons: the switch keeps its globe and a short name. */
+@media (max-width: 35.99rem) {
+  .lang-long { display: none; }
+  .lang-short { display: inline; }
+  .lang-switch { --pf-v6-c-button--m-plain--PaddingInlineStart: var(--pf-t--global--spacer--xs);
+                 --pf-v6-c-button--m-plain--PaddingInlineEnd: var(--pf-t--global--spacer--xs); }
+}

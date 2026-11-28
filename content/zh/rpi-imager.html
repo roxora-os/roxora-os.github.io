@@ -1,0 +1,49 @@
+<div class="section">
+<div class="pf-v6-c-card" id="repository" data-rail="仓库文件">
+  <div class="pf-v6-c-card__title"><h2 class="pf-v6-c-card__title-text">仓库文件</h2></div>
+  <div class="pf-v6-c-card__body"><div class="pf-v6-c-content">
+<p>Raspberry Pi Imager 除了默认仓库，也可以从其他仓库列出操作系统。Roxora 提供了一个这样的仓库文件，每次构建本站时都会根据发布重新生成：</p>
+</div>
+<div class="pf-v6-c-code-block"><div class="pf-v6-c-code-block__content"><pre class="pf-v6-c-code-block__pre"><code class="pf-v6-c-code-block__code">{{os-list-url}}</code></pre></div></div>
+<div class="pf-v6-c-content">
+<p>它列出每块开发板的最新映像。Imager 从 GitHub 上的发布下载映像，在写入之前先与文件中的校验和核对。</p>
+</div></div>
+</div>
+</div>
+<div class="section">
+<div class="pf-v6-c-card" id="app" data-rail="在应用中设置">
+  <div class="pf-v6-c-card__title"><h2 class="pf-v6-c-card__title-text">在应用中设置</h2></div>
+  <div class="pf-v6-c-card__body"><div class="pf-v6-c-content">
+<ol>
+<li>打开 Imager 2，选择 <strong>App Options</strong>。</li>
+<li>在 <strong>Content Repository</strong> 旁边选择 <strong>Edit</strong>。</li>
+<li>选中 <strong>Use custom URL</strong>，填入上面的地址，然后选择 <strong>Apply &amp; Restart</strong>。</li>
+<li>在选择设备的步骤中选择你的开发板，然后选择 Roxora 映像以及要写入的存储卡或驱动器。</li>
+</ol>
+<p>要恢复默认列表，打开同一个对话框，选中 <strong>Raspberry Pi (default)</strong>。</p>
+<p class="meta">以上是 Imager 英文界面中的名称；界面为中文时，请找对应的选项。</p>
+</div></div>
+</div>
+</div>
+<div class="section">
+<div class="pf-v6-c-card" id="command-line" data-rail="使用命令行">
+  <div class="pf-v6-c-card__title"><h2 class="pf-v6-c-card__title-text">使用命令行</h2></div>
+  <div class="pf-v6-c-card__body"><div class="pf-v6-c-content">
+<p>启动 Imager 时用选项指定仓库，只对这一次运行有效。</p>
+</div>
+<div class="pf-v6-c-code-block"><div class="pf-v6-c-code-block__content"><pre class="pf-v6-c-code-block__pre"><code class="pf-v6-c-code-block__code">rpi-imager --repo {{os-list-url}}</code></pre></div></div>
+</div>
+</div>
+</div>
+<div class="section">
+<div class="pf-v6-c-card" id="expect" data-rail="会看到什么">
+  <div class="pf-v6-c-card__title"><h2 class="pf-v6-c-card__title-text">会看到什么</h2></div>
+  <div class="pf-v6-c-card__body"><div class="pf-v6-c-content"><p>Roxora 映像适用于<a href="/boards/">开发板</a>页面上的开发板（{{board-names}}），不能在 Raspberry Pi 上启动。</p></div>
+<dl class="pf-v6-c-description-list pf-m-horizontal-on-sm kv pf-v6-u-mt-lg">
+<div class="pf-v6-c-description-list__group"><dt class="pf-v6-c-description-list__term"><span class="pf-v6-c-description-list__text">设备</span></dt><dd class="pf-v6-c-description-list__description"><div class="pf-v6-c-description-list__text">设备列表显示 Roxora 支持的开发板，每块开发板只显示它自己的映像。</div></dd></div>
+<div class="pf-v6-c-description-list__group"><dt class="pf-v6-c-description-list__term"><span class="pf-v6-c-description-list__text">Radxa ROCK 4D</span></dt><dd class="pf-v6-c-description-list__description"><div class="pf-v6-c-description-list__text">ROCK 4D 的 SPI 闪存里没有 U-Boot 时，不会从 SD 卡启动。请参阅<a href="/boards/#radxa-rock-4d">开发板</a>页面和 <a href="https://docs.radxa.com/en/rock4/rock4d">Radxa ROCK 4D 文档</a>。</div></dd></div>
+<div class="pf-v6-c-description-list__group"><dt class="pf-v6-c-description-list__term"><span class="pf-v6-c-description-list__text">首次登录</span></dt><dd class="pf-v6-c-description-list__description"><div class="pf-v6-c-description-list__text">在控制台或通过 SSH 登录，用户名 <code>roxora</code>，密码 <code>roxora</code>。登录后会立即要求你设置新密码。Roxora 映像不提供 Imager 的系统自定义（OS customisation）功能。</div></dd></div>
+<div class="pf-v6-c-description-list__group"><dt class="pf-v6-c-description-list__term"><span class="pf-v6-c-description-list__text">其他工具</span></dt><dd class="pf-v6-c-description-list__description"><div class="pf-v6-c-description-list__text">Imager 不是必需的。<a href="/download/">下载</a>页面有全部映像文件，任何能写入压缩原始映像的工具都可以使用。</div></dd></div>
+</dl></div>
+</div>
+</div>

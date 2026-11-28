@@ -17,28 +17,30 @@ steps. It writes its own page sections; there is no page head."""
 
 import page_boards
 import page_download
-from markup import beta_label, button, date, esc, landing_head, landing_part, landing_sheet
+from markup import T, beta_label, button, date, esc, landing_head, landing_part, landing_sheet, vendor_name
 
 def hero():
     return (
         '<div class="pf-v6-c-hero landing-hero">\n'
         '<div class="pf-v6-c-hero__body">\n'
         '<h1 class="pf-v6-c-title pf-m-3xl landing-hero__title" id="what-title">'
-        'Plain Ubuntu for Rockchip boards</h1>\n'
-        '<p class="landing-hero__text">Roxora images boot a standard Ubuntu install on Rockchip '
-        'single-board computers. The kernel, bootloader and firmware come from Armbian and '
-        'update through apt like everything else.</p>\n'
+        '%s</h1>\n'
+        '<p class="landing-hero__text">%s</p>\n'
         '<div class="landing-hero__actions">%s%s</div>\n'
         '</div>\n</div>'
-        % (button("/download/", "Download", "primary", large=True),
-           button("/roxora-imager/", "Get Roxora Imager", "secondary", large=True)))
+        % (esc(T("Plain Ubuntu for Rockchip boards")),
+           esc(T("Roxora images boot a standard Ubuntu install on Rockchip single-board computers. "
+                 "The kernel, bootloader and firmware come from Armbian and update through apt "
+                 "like everything else.")),
+           button("/download/", T("Download"), "primary", large=True),
+           button("/roxora-imager/", T("Get Roxora Imager"), "secondary", large=True)))
 
 
 def dl_group(term, value):
     return ('<div class="pf-v6-c-description-list__group">'
             '<dt class="pf-v6-c-description-list__term"><span class="pf-v6-c-description-list__text">'
             '%s</span></dt><dd class="pf-v6-c-description-list__description">'
-            '<div class="pf-v6-c-description-list__text">%s</div></dd></div>' % (esc(term), value))
+            '<div class="pf-v6-c-description-list__text">%s</div></dd></div>' % (esc(T(term)), value))
 
 
 def release_card(catalogs):
@@ -46,9 +48,9 @@ def release_card(catalogs):
     catalog says."""
     offer = page_download.offered(catalogs)
     if not offer:
-        body = ('<div class="pf-v6-c-card__body">No images have been released yet; the first '
-                'ones are being built.</div>')
-        title, footer = "Newest release", ""
+        body = ('<div class="pf-v6-c-card__body">%s</div>'
+                % esc(T("No images have been released yet; the first ones are being built.")))
+        title, footer = T("Newest release"), ""
     else:
         cat = offer[0]
         rel, images = cat["release"], cat["images"]
@@ -57,7 +59,8 @@ def release_card(catalogs):
         rows = [
             ("Version", esc("Roxora " + rel["version"]) + (" " + beta_label() if rel["prerelease"] else "")),
             ("Released", esc(date(rel["date"]))),
-            ("Images", esc("%d, for %d board%s" % (len(images), boards, "" if boards == 1 else "s"))),
+            ("Images", esc((T("%d, for %d board") if boards == 1 else T("%d, for %d boards"))
+                           % (len(images), boards))),
             ("Ubuntu", esc(", ".join(ubuntu))),
         ]
         if len(offer) > 1:
@@ -67,10 +70,10 @@ def release_card(catalogs):
         body = ('<div class="pf-v6-c-card__body"><dl class="pf-v6-c-description-list '
                 'pf-m-auto-fit home-release">%s</dl></div>'
                 % "".join(dl_group(t, v) for t, v in rows))
-        title = "Newest release"
+        title = T("Newest release")
         footer = ('<div class="pf-v6-c-card__footer"><a class="pf-v6-c-button pf-m-link pf-m-inline" '
-                  'href="%s"><span class="pf-v6-c-button__text">Release notes</span></a></div>'
-                  % esc(rel["url"]))
+                  'href="%s"><span class="pf-v6-c-button__text">%s</span></a></div>'
+                  % (esc(rel["url"]), esc(T("Release notes"))))
     return ('<div class="pf-v6-c-card home-release-card">'
             '<div class="pf-v6-c-card__title"><h2 class="pf-v6-c-card__title-text" id="status-title">'
             '%s</h2></div>%s%s</div>' % (title, body, footer))
@@ -89,18 +92,19 @@ def steps():
     cards = "".join(
         '<div class="pf-v6-l-grid__item pf-m-4-col-on-lg"><div class="pf-v6-c-card pf-m-full-height home-step">'
         '<div class="pf-v6-c-card__title"><h3 class="pf-v6-c-card__title-text">%s</h3></div>'
-        '<div class="pf-v6-c-card__body">%s</div></div></div>' % (esc(t), body)
+        '<div class="pf-v6-c-card__body">%s</div></div></div>' % (esc(T(t)), T(body))
         for t, body in STEPS)
     return '<div class="pf-v6-l-grid pf-m-gutter home-steps">%s</div>' % cards
 
 
 def render(boards, catalogs, downloadable):
     return landing_sheet("Roxora", [
-        landing_part("what", "What Roxora is", hero(), "landing-part--hero"),
-        landing_part("status", "Newest release", release_card(catalogs)),
-        landing_part("boards", "Boards", landing_head("boards", "Boards", ("All boards", "/boards/"))
+        landing_part("what", T("What Roxora is"), hero(), "landing-part--hero"),
+        landing_part("status", T("Newest release"), release_card(catalogs)),
+        landing_part("boards", T("Boards"), landing_head("boards", T("Boards"),
+                                                         (T("All boards"), "/boards/"))
                      + page_boards.home_cards(boards, downloadable)),
-        landing_part("install", "Install", landing_head("install", "Install",
-                                                        ("Installing Roxora", "/docs/install/"))
+        landing_part("install", T("Install"), landing_head("install", T("Install"),
+                                                           (T("Installing Roxora"), "/docs/install/"))
                      + steps()),
     ])
