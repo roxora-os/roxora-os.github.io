@@ -301,7 +301,9 @@
       active = -1;
       list.innerHTML = '';
       if (!results.length) {
-        list.innerHTML = '<li class="search-empty" role="presentation">No match for &ldquo;' + escapeHtml(q) + '&rdquo;</li>';
+        list.innerHTML = '<li class="search-empty" role="presentation">' +
+          (document.documentElement.lang === 'zh-CN' ? '没有与“' + escapeHtml(q) + '”匹配的内容'
+            : 'No match for &ldquo;' + escapeHtml(q) + '&rdquo;') + '</li>';
       } else {
         results.forEach(function (rec, i) {
           var li = document.createElement('li');
@@ -523,7 +525,7 @@
         note.setAttribute('role', 'status');
         button.parentNode.appendChild(note);
       }
-      note.textContent = 'Copied';
+      note.textContent = document.documentElement.lang === 'zh-CN' ? '已复制' : 'Copied';
       window.setTimeout(function () { note.textContent = ''; }, 1600);
     }, function () {});
   });

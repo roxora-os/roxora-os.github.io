@@ -37,7 +37,7 @@
     get.classList.add('download-link');
     get.querySelector('.pf-v6-c-button__text').textContent = pick.text;
     var what = document.getElementById('imager-what');
-    what.textContent = pick.what + '. ';
+    what.textContent = pick.what + (document.documentElement.lang === 'zh-CN' ? '。' : '. ');
     what.hidden = false;
   }
   // A Mac reports Intel whatever it has, so Apple silicon, which every Mac

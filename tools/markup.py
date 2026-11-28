@@ -51,8 +51,75 @@ CARET = ('<svg class="pf-v6-svg" viewBox="0 0 20 20" fill="currentColor" aria-hi
 
 esc = html.escape
 
+# ---- languages ----
+# The site is written in English; tools/zh_cn.py holds the Simplified
+# Chinese of every text the generators write, keyed by the English, as
+# Roxora Imager's src/renderer/messages.ts is. The build renders the pages
+# once per language: English at /, Chinese under /zh/. A text with no
+# Chinese stops the build (tools/build.py lists them), so a page in the
+# Chinese site never falls back to English unnoticed.
+LANGS = {"en": ("en", "", "English"), "zh": ("zh-CN", "/zh", "\u4e2d\u6587")}
+LANG = "en"
+MISSING = set()
+
+
+# Beside a link, in the Chinese site, to a page that is only in English.
+LANG_NOTE = "\uff08\u82f1\u6587\uff09"
+
+
+def set_lang(lang):
+    global LANG
+    LANG = lang
+
+
+def T(text):
+    """The text in the language being rendered."""
+    if LANG == "en":
+        return text
+    from zh_cn import ZH
+    if text in ZH:
+        return ZH[text]
+    MISSING.add(text)
+    return text
+
+
+def html_lang():
+    return LANGS[LANG][0]
+
+
+def prefix():
+    """Where the language's pages live: "" for English, /zh for Chinese."""
+    return LANGS[LANG][1]
+
 
 # ---- small pieces of markup ----
+
+def board_name(name):
+    """A board's name as the page shows it. A maker's product name stays as
+    it is; a name that is a description (the generic UEFI image's) has its
+    translation in zh_cn.NAMES. A name without one is shown as it is, so a
+    new board does not stop the build."""
+    if LANG == "en":
+        return name
+    from zh_cn import NAMES
+    return NAMES.get(name, name)
+
+
+def doc_name(title):
+    """The title of a document of the build repository that is only in
+    English, as the Chinese site names it: zh_cn.DOCS has the translation,
+    and a title without one is shown as it is."""
+    if LANG == "en":
+        return title
+    from zh_cn import DOCS
+    return DOCS.get(title, title)
+
+
+def vendor_name(vendor):
+    """A board's maker as the page shows it. Generic (images that are not
+    for one maker's board) is a word, not a name, and is translated."""
+    return T(vendor) if vendor == "Generic" else vendor
+
 
 def kv(rows, term_html=False):
     """Key/value rows, as Cockpit lays out system information. Values are
@@ -112,7 +179,7 @@ def label(text, color="", outline=False):
 
 
 def beta_label():
-    return label("Beta", "orange")
+    return label(T("Beta"), "orange")
 
 
 def fold(summary, body, fid=None, opened=False, search=None, cls="", extra=""):
@@ -188,7 +255,7 @@ def copyable(text, what, tid=None, mono=True):
             '<span class="pf-v6-c-clipboard-copy__actions js-only">'
             '<span class="pf-v6-c-clipboard-copy__actions-item">'
             '<button class="pf-v6-c-button pf-m-plain" type="button" data-copy '
-            'aria-label="Copy %s"><span class="pf-v6-c-button__icon">%s</span></button>'
+            'aria-label="%s"><span class="pf-v6-c-button__icon">%s</span></button>'
             '</span></span></span>'
             % (" pf-m-code" if mono else "", ' id="%s"' % tid if tid else "", esc(text),
                esc(what), COPY_ICON))
@@ -223,7 +290,7 @@ SEARCH_ICON = ('<svg class="pf-v6-svg" fill="currentColor" viewBox="0 0 512 512"
                '128 128 0 70.7-57.2 128-128 128z"/></svg>')
 
 
-def board_filter(vendors, items, placeholder="Search boards, vendors or SoCs"):
+def board_filter(vendors, items, placeholder=None):
     """Search and a vendor filter over a list of boards, as Roxora Imager's
     Board step has them: the vendors with their counts beside the list on a
     wide screen, a select above it on a phone. vendors maps a vendor to its
@@ -232,13 +299,14 @@ def board_filter(vendors, items, placeholder="Search boards, vendors or SoCs"):
     matches), and one element marked data-filter-list that is hidden when
     nothing matches. assets/board-filter.js does the filtering; without
     JavaScript the controls are not shown and the whole list is."""
+    placeholder = placeholder or T("Search boards, vendors or SoCs")
     total = sum(vendors.values())
-    choices = [("", "All vendors", total)] + [(v, v, n) for v, n in vendors.items()]
+    choices = [("", T("All vendors"), total)] + [(v, v, n) for v, n in vendors.items()]
     vendor_list = "".join(
         '<li class="pf-v6-c-simple-list__item"><button class="pf-v6-c-simple-list__item-link%s" '
         'type="button" data-vendor="%s"><span>%s</span><span class="vendor-count">%d</span></button></li>'
-        % (" pf-m-current" if not v else "", esc(v), esc(name), n) for v, name, n in choices)
-    vendor_select = "".join('<option value="%s">%s (%d)</option>' % (esc(v), esc(name), n)
+        % (" pf-m-current" if not v else "", esc(v), esc(vendor_name(name)), n) for v, name, n in choices)
+    vendor_select = "".join('<option value="%s">%s (%d)</option>' % (esc(v), esc(vendor_name(name)), n)
                             for v, name, n in choices)
     return (
         '<div class="board-filter" data-board-filter>\n'
@@ -247,18 +315,19 @@ def board_filter(vendors, items, placeholder="Search boards, vendors or SoCs"):
         '<input class="pf-v6-c-text-input-group__text-input" type="search" id="board-search" '
         'placeholder="%s" aria-label="%s" autocomplete="off" spellcheck="false"></span></div></div>\n'
         '<div class="board-pick">\n'
-        '<span class="pf-v6-c-form-control vendor-select js-only"><select id="vendor-select" aria-label="Vendor">%s</select>'
+        '<span class="pf-v6-c-form-control vendor-select js-only"><select id="vendor-select" aria-label="%s">%s</select>'
         '<span class="pf-v6-c-form-control__utilities"><span class="pf-v6-c-form-control__toggle-icon">%s</span>'
         '</span></span>\n'
-        '<nav class="pf-v6-c-simple-list vendor-list js-only" aria-label="Vendors" id="vendor-list">'
+        '<nav class="pf-v6-c-simple-list vendor-list js-only" aria-label="%s" id="vendor-list">'
         '<ul class="pf-v6-c-simple-list__list" role="list">%s</ul></nav>\n'
         '<div class="board-table-wrap">\n%s\n'
         '<div id="board-none" hidden>%s</div>\n'
         '</div>\n</div>\n</div>'
-        % (SEARCH_ICON, esc(placeholder), esc(placeholder), vendor_select, CARET, vendor_list, items,
-           empty_state("No board matches",
-                       "Roxora has images for the boards listed here. To ask for another "
-                       "board, open an issue on %s." % link(BUILD_REPO + "/issues", "roxora-os/build"))))
+        % (SEARCH_ICON, esc(placeholder), esc(placeholder), esc(T("Vendor")), vendor_select, CARET,
+           esc(T("Vendors")), vendor_list, items,
+           empty_state(T("No board matches"),
+                       T("Roxora has images for the boards listed here. To ask for another "
+                         "board, open an issue on %s.") % link(BUILD_REPO + "/issues", "roxora-os/build"))))
 
 
 def table(cls, head, rows, widths=None, stack="md"):
@@ -303,6 +372,8 @@ def date(iso):
         d = datetime.strptime(iso, "%Y-%m-%d")
     except ValueError:
         return iso
+    if LANG == "zh":
+        return "%d\u5e74%d\u6708%d\u65e5" % (d.year, d.month, d.day)
     return "%d %s" % (d.day, d.strftime("%B %Y"))
 
 
@@ -310,6 +381,8 @@ def and_list(items):
     items = list(items)
     if len(items) < 2:
         return "".join(items)
+    if LANG == "zh":
+        return "\u3001".join(items[:-1]) + "\u548c" + items[-1]
     return ", ".join(items[:-1]) + " and " + items[-1]
 
 IMAGER_REPO = "https://github.com/roxora-os/imager"
