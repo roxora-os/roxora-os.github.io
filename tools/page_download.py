@@ -227,6 +227,14 @@ def toggle_row(key, name, note=""):
                '<span class="meta">%s</span>' % T(note) if note else ""))
 
 
+def status_line():
+    """The result changes in place as the choices do. A screen reader hears
+    what it now is from this line, which download.js fills. It sits outside
+    the result card, which starts hidden: a live region that is hidden, or
+    inside something hidden, is not read."""
+    return '<p class="pf-v6-screen-reader" id="dl-status" role="status" aria-live="polite"></p>'
+
+
 def image_step():
     body = (
         toggle_row("release", "Release",
@@ -438,7 +446,7 @@ def render(catalogs):
             "Every file of the newest release is listed below. With JavaScript on, this page "
             "asks for your board and shows the one file for it.")),
         '<div class="chooser">',
-        board_step(offer), image_step(), result_step(),
+        board_step(offer), image_step(), result_step(), status_line(),
         '</div>',
         '<div class="after-chooser">',
         write_card(image_order(offer[0])[0]["file"]),

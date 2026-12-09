@@ -229,6 +229,13 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-file]'), function (el) {
       el.textContent = img.file;
     });
+
+    // For a screen reader: the result changed. Said once per change.
+    var said = $('dl-name').textContent + t('. ', '。') + $('dl-sub').textContent + t('. ', '。') +
+      $('dl-size').textContent + t('.', '。') +
+      (img.spi ? ' ' + t('This board needs U-Boot in its SPI flash first.', '这块开发板需要先在 SPI 闪存中写入 U-Boot。') : '') +
+      (img.uefi ? ' ' + t('This image needs UEFI firmware on the board.', '这个映像需要开发板上装有 UEFI 固件。') : '');
+    if ($('dl-status').textContent !== said) $('dl-status').textContent = said;
   }
 
   function address(img) {
