@@ -64,6 +64,19 @@ jobs:
       - name: No sample data in the site
         run: |
           ! grep -rl '_sample\|SAMPLE DATA' _site
+      # The Download page's chooser in the Chrome the runner image already
+      # has, and pictures of the pages it touches at a phone's and a
+      # laptop's width, for a person to look at.
+      - name: Download page in headless Chrome
+        run: python3 tools/test_download.py --shots output/shots
+        env:
+          CHROME: google-chrome
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: output/shots
+          if-no-files-found: ignore
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

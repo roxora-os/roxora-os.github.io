@@ -59,6 +59,11 @@ with `hreflang`, and the masthead has a switch to it. The download data
     python3 tools/os_list.py check _site/os_list.json
     cd _site && python3 -m http.server
 
+`python3 tools/test_download.py` chooses a board on the built Download page in
+headless Chrome or Chromium and checks what the page shows; with
+`--shots output/shots` it also saves pictures of the pages it touches at 390
+and 1366 pixels wide. CI runs it after the build.
+
 To try the pages with release data before there is a release, use the sample
 catalog from the build repository. That build is written to
 `output/sample-site/`, never to `_site/`:
