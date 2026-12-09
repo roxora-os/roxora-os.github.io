@@ -289,6 +289,12 @@ ZH = {
         "SPI 闪存里没有 U-Boot 时，它不会从 SD 卡启动。如果还没有写过，请在首次启动前把 %s（%s）"
         "写入 SPI 闪存。",
     "How to write it": "如何写入",
+    "Roxora Imager also runs in the browser, at %s, with nothing to install.":
+        "Roxora Imager 也能在浏览器中运行，网址是 %s，无需安装。",
+    "Roxora Imager writes it over USB, with the board in Maskrom mode. It replaces the "
+    "bootloader in the SPI flash; the SD card and other drives are not touched.":
+        "Roxora Imager 在开发板处于 Maskrom 模式时通过 USB 写入它。它会替换 SPI 闪存中的引导程序，"
+        "SD 卡和其他存储设备都不会改动。",
     "This image needs UEFI firmware on the board": "这个映像需要开发板上装有 UEFI 固件",
     "It has no bootloader of its own. The board's SPI flash must hold UEFI firmware, such as "
     "%s, before it boots.":
@@ -320,6 +326,11 @@ ZH = {
     "%s downloads the image, checks it, writes it and reads it back. With it you do not need "
     "to download anything here.":
         "%s 会下载映像、核对、写入并读回。用它就不需要在这里下载任何东西。",
+    "Over USB, with the board in Maskrom mode, it also writes the board itself: the whole image "
+    "to an eMMC, which replaces everything on it, or U-Boot to an SPI flash, in place of the "
+    "bootloader there. %s has each board's steps.":
+        "开发板处于 Maskrom 模式时，它还能通过 USB 直接写入开发板：把整个映像写入 eMMC（会替换上面"
+        "的全部内容），或把 U-Boot 写入 SPI 闪存（替换那里原有的引导程序）。各开发板的步骤见%s页面。",
     "%s can list the Roxora images that are one file to download, or write the file you "
     "downloaded or joined.":
         "%s 可以列出单个文件即可下载的 Roxora 映像，也可以写入你已下载或合并好的文件。",

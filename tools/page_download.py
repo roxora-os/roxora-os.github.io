@@ -37,9 +37,10 @@ files, and the chooser reads them too.
 import json
 
 import os_list
-from markup import (BUILD_REPO, CARET, EDK2_RK3576, UBUNTU, T, alert, beta_label, board_filter, card,
-                    board_name, code_block, content, copyable, date, empty_state, esc, fold, kv, link, prefix,
-                    size, table)
+from markup import (BUILD_REPO, CARET, EDK2_RK3576, UBUNTU, WEB_IMAGER, T, alert, beta_label, board_filter,
+                    card, board_name, code_block, content, copyable, date, empty_state, esc, fold, kv, link,
+                    prefix, size, table, web_imager_needs)
+from page_boards import MASKROM
 
 # What the page says about an image's flavor.
 FLAVOR_ABOUT = {
@@ -105,7 +106,7 @@ def chooser_data(offer):
         for img in image_order(cat):
             boards.setdefault(img["board"], {
                 "id": img["board"], "name": board_name(img["board_name"]), "vendor": img["vendor"],
-                "soc": img["soc"].upper()})
+                "soc": img["soc"].upper(), "maskrom": img["board"] in MASKROM})
             ubuntus[img.get("ubuntu_version") or img["release"]] = (
                 os_list.ubuntu_order(img.get("ubuntu_version"))[:2], ubuntu_short(img))
             fl = os_list.flavor(img)
@@ -246,13 +247,18 @@ def result_step():
     that carry an id."""
     needs_spi = alert(
         "warning", T("This board needs U-Boot in its SPI flash first"),
-        '<p>%s %s</p>'
+        '<p>%s</p>'
         '<p class="hash-line">SHA-256 <code class="hash" id="dl-spi-sha"></code></p>'
+        '<p>%s %s</p><p>%s</p>'
         % (T('It does not start from an SD card until its SPI flash holds U-Boot. Unless it '
              'already does, write %s (%s) to the SPI flash before the first boot.')
            % ('<a id="dl-spi-link" href="%s"></a>' % (BUILD_REPO + "/releases"),
               '<span id="dl-spi-size"></span>'),
-           '<a id="dl-spi-more" href="/boards/">%s</a>%s' % (esc(T("How to write it")), T("."))),
+           T("Roxora Imager writes it over USB, with the board in Maskrom mode. It replaces the "
+             "bootloader in the SPI flash; the SD card and other drives are not touched."),
+           '<a id="dl-spi-more" href="/boards/">%s</a>%s' % (esc(T("How to write it")), T(".")),
+           "%s %s" % (T("Roxora Imager also runs in the browser, at %s, with nothing to install.")
+                      % link(WEB_IMAGER, "roxora-os.github.io/imager"), web_imager_needs())),
         'id="dl-spi" hidden')
     needs_uefi = alert(
         "warning", T("This image needs UEFI firmware on the board"),
@@ -320,9 +326,15 @@ def write_card(first_file):
         + code_block('xz -dc <span data-file>%s</span> | sudo dd of=/dev/sdX bs=4M conv=fsync '
                      'status=progress' % esc(first_file)))
     body = content(
-        "<ul><li>%s</li><li>%s</li><li>%s</li></ul><p>%s</p>"
+        "<ul><li>%s</li><li>%s %s</li><li>%s</li><li>%s</li></ul><p>%s</p>"
         % (T("%s downloads the image, checks it, writes it and reads it back. With it you do not "
              "need to download anything here.") % link("/roxora-imager/", "Roxora Imager"),
+           T("Over USB, with the board in Maskrom mode, it also writes the board itself: the "
+             "whole image to an eMMC, which replaces everything on it, or U-Boot to an SPI "
+             "flash, in place of the bootloader there. %s has each board's steps.")
+           % link("/boards/", T("Boards")),
+           "%s %s" % (T("Roxora Imager also runs in the browser, at %s, with nothing to install.")
+                      % link(WEB_IMAGER, "roxora-os.github.io/imager"), web_imager_needs()),
            T("%s can list the Roxora images that are one file to download, or write the file "
              "you downloaded or joined.") % link("/rpi-imager/", "Raspberry Pi Imager"),
            T("Any other tool that writes <code>.img.xz</code> files works, to an SD card, USB "

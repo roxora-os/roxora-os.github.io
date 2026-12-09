@@ -172,7 +172,8 @@
       link('dl-spi-link', img.spi.url, img.spi.file);
       $('dl-spi-size').textContent = img.spi.size;
       $('dl-spi-sha').textContent = img.spi.sha256;
-      link('dl-spi-more', base + '/boards/#' + img.board);
+      // Straight to the board's Maskrom steps, which open from the address.
+      link('dl-spi-more', base + '/boards/#' + img.board + (b.maskrom ? '-maskrom' : ''));
     }
     $('dl-uefi').hidden = !img.uefi;
     if (img.uefi) link('dl-uefi-more', base + '/boards/#' + img.board);
