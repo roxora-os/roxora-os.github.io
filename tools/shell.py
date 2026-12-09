@@ -17,7 +17,7 @@
 import html
 import re
 
-from markup import BUILD_REPO, CARET, T, esc
+from markup import BUILD_REPO, CARET, WEB_IMAGER, T, esc
 
 # The footer's own columns, as gahingwoo.com has them. A page not built is
 # left out.
@@ -46,6 +46,7 @@ NAV = [
         ("Home", "/"),
         ("Download", "/download/"),
         ("Roxora Imager", "/roxora-imager/"),
+        ("Imager in the browser", WEB_IMAGER),
         ("Boards", "/boards/"),
         ("Raspberry Pi Imager", "/rpi-imager/"),
     ]),

@@ -36,6 +36,7 @@ ZH = {
     "Project": "项目",
     "Home": "首页",
     "Source code": "源代码",
+    "Imager in the browser": "网页版 Imager",
     "Elsewhere": "其他链接",
     "Build repository": "构建仓库",
     "Releases": "发布",
@@ -421,10 +422,12 @@ ZH = {
         "在 Linux 上，打开<strong>显示内置硬盘</strong>（Show internal disks）后，还可以写入内置硬盘，"
         "例如开发板的 eMMC、NVMe 硬盘或 SD 卡槽。正在运行的系统所用的硬盘永远不会列出。",
     "Write the board over USB": "通过 USB 写入开发板",
-    "With the board in Maskrom mode on its USB-C port, writes its eMMC, SPI flash or SD card "
-    "directly, and the U-Boot a board needs in its SPI flash.":
-        "开发板以 Maskrom 模式通过 USB-C 接口连接后，可以直接写入它的 eMMC、SPI 闪存或 SD 卡，"
-        "也能把开发板需要的 U-Boot 写入 SPI 闪存。",
+    "With the board in Maskrom mode and connected over USB, writes its eMMC, SPI flash or SD "
+    "card directly, and the U-Boot a board needs in its SPI flash. <a href=\"/boards/\">Boards</a> "
+    "says how each board goes into Maskrom mode.":
+        "开发板以 Maskrom 模式通过 USB 连接后，可以直接写入它的 eMMC、SPI 闪存或 SD 卡，"
+        "也能把开发板需要的 U-Boot 写入 SPI 闪存。各开发板如何进入 Maskrom 模式，见"
+        "<a href=\"/boards/\">开发板</a>页面。",
     "It also writes a vendor's Rockchip <code>update.img</code>, a factory firmware package, to "
     "the eMMC as RKDevTool's Upgrade Firmware does. Not yet tried on a board.":
         "它还能像 RKDevTool 的“升级固件”（Upgrade Firmware）一样，把厂商的 Rockchip "
@@ -477,9 +480,9 @@ ZH = {
         "Roxora 桌面映像从 Roxora 的 apt 仓库预装了 Roxora Imager，它随系统其他部分一起更新：",
     "In the browser, nothing to install": "在浏览器中使用，无需安装",
     "In the browser": "在浏览器中使用",
-    "The same app runs in Chrome or Edge at %s. A browser cannot open a disk, so it writes a "
+    "The same app runs in the browser at %s. A browser cannot open a disk, so it writes a "
     "board's eMMC or SPI flash over USB only, not an SD card in the computer.":
-        "同一个应用也可以在 Chrome 或 Edge 中打开 %s 使用。浏览器无法打开磁盘，所以只能通过 USB "
+        "同一个应用也可以在浏览器中打开 %s 使用。浏览器无法打开磁盘，所以只能通过 USB "
         "写入开发板的 eMMC 或 SPI 闪存，不能写入电脑上的 SD 卡。",
     "SmartScreen says <q>Windows protected your PC</q>, because the installer is not signed. "
     "Choose <strong>More info</strong>, then <strong>Run anyway</strong>.":

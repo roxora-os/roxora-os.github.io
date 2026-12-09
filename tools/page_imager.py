@@ -27,8 +27,9 @@ one it is the newest beta. A newer beta is mentioned, not offered.
 import json
 import re
 
-from markup import (IMAGER_REPO, SITE, T, beta_label, code_block, content, date, empty_state, esc,
-                    fold, label, landing_head, landing_part, landing_sheet, link, size)
+from markup import (IMAGER_INSTALL, IMAGER_REPO, WEB_IMAGER, T, beta_label, code_block, content, date,
+                    empty_state, esc, fold, label, landing_head, landing_part, landing_sheet, link, size,
+                    web_imager_needs)
 
 # Roxora Imager's packages: (system, name, [(architecture key, its name,
 # [(format, file name pattern)])]). The first format of an architecture is
@@ -75,8 +76,9 @@ FEATURES = [
          "system uses is never offered."),
     ]),
     ("Write the board over USB", None, [
-        (None, "With the board in Maskrom mode on its USB-C port, writes its eMMC, SPI flash or "
-         "SD card directly, and the U-Boot a board needs in its SPI flash."),
+        (None, "With the board in Maskrom mode and connected over USB, writes its eMMC, SPI flash "
+         "or SD card directly, and the U-Boot a board needs in its SPI flash. "
+         "<a href=\"/boards/\">Boards</a> says how each board goes into Maskrom mode."),
         ("0.2.0", "It also writes a vendor's Rockchip <code>update.img</code>, a factory firmware "
          "package, to the eMMC as RKDevTool's Upgrade Firmware does. Not yet tried on a board."),
     ]),
@@ -264,10 +266,10 @@ def other_ways():
             + copy_block("sudo apt update && sudo apt full-upgrade", "the command"),
             fid="roxora-desktop", search=T("Roxora's desktop images")),
         fold(esc(T("In the browser, nothing to install")), content(
-            "<p>%s</p>" % (T("The same app runs in Chrome or Edge at %s. A browser cannot open a "
-                             "disk, so it writes a board's eMMC or SPI flash over USB only, not an "
-                             "SD card in the computer.")
-                           % link(SITE + "/imager/", "roxora-os.github.io/imager"))),
+            "<p>%s %s</p>" % (T("The same app runs in the browser at %s. A browser cannot open a "
+                                "disk, so it writes a board's eMMC or SPI flash over USB only, not an "
+                                "SD card in the computer.")
+                              % link(WEB_IMAGER, "roxora-os.github.io/imager"), web_imager_needs())),
             fid="web", search=T("In the browser")),
     ])
 
@@ -299,8 +301,7 @@ def good_to_know(rel):
          "certificate yet. The %s says who may sign and what.") % link("/code-signing/",
                                                                      T("code signing policy"))),
         (T("Writing over USB"), T("Maskrom mode needs a driver on Windows and a udev rule for the "
-         "AppImage on Linux; %s has both.") % link(IMAGER_REPO + "/blob/main/docs/install.md",
-                                                   T("Installing Roxora Imager"))),
+         "AppImage on Linux; %s has both.") % link(IMAGER_INSTALL, T("Installing Roxora Imager"))),
     ]
     # What has been tried on real hardware; keep this in step with the
     # hardware test reports (docs/hardware-test.md in roxora-os/build).
