@@ -217,10 +217,11 @@ ZH = {
         "分区表、引导程序以及装在上面的任何系统。",
     "Hold the Maskrom button and connect the board's USB-C port to the computer.":
         "按住 Maskrom 按键，把开发板的 USB-C 接口连接到电脑。",
-    "Roxora Imager does not write this board over USB yet. Writing the image to the eMMC in "
-    "Maskrom mode replaces everything on it, the maker's system included.":
-        "Roxora Imager 还不能通过 USB 写入这块开发板。在 Maskrom 模式下把映像写入 eMMC，"
-        "会替换上面的全部内容，包括厂商的系统。",
+    "Roxora Imager writes the whole image to the eMMC, from its first sector. Everything on the "
+    "eMMC is replaced, the maker's system included. The board does not start from an SD card, "
+    "so the eMMC is where Roxora goes.":
+        "Roxora Imager 从 eMMC 的第一个扇区开始写入整个映像。eMMC 上的全部内容都会被替换，"
+        "包括厂商的系统。这块开发板不从 SD 卡启动，所以 Roxora 要装在 eMMC 上。",
     "Unplug the board from power. It has no Maskrom button.": "断开开发板电源。这块开发板没有 Maskrom 按键。",
     "Connect the USB-C port marked OTG+DP to the computer.": "把标有 OTG+DP 的 USB-C 接口连接到电脑。",
     "Short the two pads marked MSK, under the RK3576 silkscreen, and power the board on.":

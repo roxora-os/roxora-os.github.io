@@ -81,10 +81,10 @@ MASKROM = {
         ],
     },
     "lckfb-taishanpi-3m": {
-        "imager": False,
-        "replaces": "Roxora Imager does not write this board over USB yet. Writing the image to "
-                    "the eMMC in Maskrom mode replaces everything on it, the maker's system "
-                    "included.",
+        "imager": True,
+        "replaces": "Roxora Imager writes the whole image to the eMMC, from its first sector. "
+                    "Everything on the eMMC is replaced, the maker's system included. The board "
+                    "does not start from an SD card, so the eMMC is where Roxora goes.",
         "steps": [
             "Unplug the board from power. It has no Maskrom button.",
             "Connect the USB-C port marked OTG+DP to the computer.",
