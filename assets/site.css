@@ -1134,6 +1134,13 @@ html:not(.js) .after-chooser > .files-section { order: -1; }
 }
 .board-images { max-width: 48rem; }
 .board-note { max-width: 789px; margin: var(--pf-t--global--spacer--md) 0; }
+/* How to write the board over USB: a fold of its own inside the board's,
+   between the board's note and its links. */
+.board-maskrom { max-width: 789px; margin-block-end: var(--pf-t--global--spacer--lg); }
+/* The board row's two-column summary is for the row itself, not this fold. */
+.board-row .board-maskrom .fold__text { display: block; }
+.board-photo { margin: var(--pf-t--global--spacer--md) 0 0 0; }
+.board-photo img { display: block; width: 100%; height: auto; border-radius: var(--pf-t--global--border--radius--small); }
 .board-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pf-t--global--spacer--md) var(--pf-t--global--spacer--lg); }
 
 /* ---- Roxora Imager ---- */

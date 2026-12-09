@@ -386,6 +386,20 @@ def and_list(items):
     return ", ".join(items[:-1]) + " and " + items[-1]
 
 IMAGER_REPO = "https://github.com/roxora-os/imager"
+# The browser version of Roxora Imager, built from the same repository and
+# served from its own GitHub Pages under this domain.
+WEB_IMAGER = SITE + "/imager/"
+IMAGER_INSTALL = IMAGER_REPO + "/blob/main/docs/install.md"
+
+
+def web_imager_needs():
+    """What the browser version of Roxora Imager asks of the computer, in
+    one sentence: WebUSB is in Chrome and Edge (src/web of roxora-os/imager
+    says so when it is missing), and the board needs the same driver or
+    udev rule as for the desktop app (its docs/install.md)."""
+    return (T("It needs Chrome or Edge on a computer (WebUSB), and on Windows the WinUSB driver "
+              "(Zadig) or on Linux a udev rule; %s has both.")
+            % link(IMAGER_INSTALL, T("Installing Roxora Imager")))
 
 
 # ---- landing pages: the home page and Roxora Imager ----

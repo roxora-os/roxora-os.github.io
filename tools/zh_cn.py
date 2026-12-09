@@ -116,6 +116,10 @@ ZH = {
     "Installing Roxora": "安装 Roxora",
     "Raspberry Pi Imager": "Raspberry Pi Imager",
     "Roxora Imager": "Roxora Imager",
+    "It needs Chrome or Edge on a computer (WebUSB), and on Windows the WinUSB driver (Zadig) or "
+    "on Linux a udev rule; %s has both.":
+        "它需要电脑上的 Chrome 或 Edge（WebUSB），Windows 上还要装 WinUSB 驱动（Zadig），Linux "
+        "上要加一条 udev 规则；%s中两者都有说明（英文）。",
 
     # ---- page titles and descriptions ----
     "Plain Ubuntu for Rockchip boards": "Rockchip 开发板上的原版 Ubuntu",
@@ -188,6 +192,48 @@ ZH = {
     "What the words mean": "术语说明",
     "Download for this board": "下载此开发板的映像",
     "No image released yet.": "还没有发布映像。",
+    "Writing the board over USB (Maskrom mode)": "通过 USB 写入开发板（Maskrom 模式）",
+    "To put the board in Maskrom mode:": "让开发板进入 Maskrom 模式：",
+    "Then choose the board in Roxora Imager, the desktop app or %s in the browser.":
+        "然后在 Roxora Imager 中选择这块开发板，用桌面应用或在浏览器中打开 %s 都可以。",
+    "Unplug the board from power.": "断开开发板电源。",
+    "Release the button.": "松开按键。",
+    "Roxora Imager writes the release's U-Boot (the <code>-spi.img</code> file) to the start of "
+    "the SPI NOR flash, in place of the bootloader there, such as an EDK2 firmware. The SD card, "
+    "the eMMC and other drives are not touched. The desktop app saves a copy of the flash first; "
+    "the browser version does not.":
+        "Roxora Imager 把发布中的 U-Boot（<code>-spi.img</code> 文件）写到 SPI NOR 闪存的开头，"
+        "替换那里原有的引导程序，例如 EDK2 固件。SD 卡、eMMC 和其他存储设备都不会改动。桌面应用"
+        "会先保存一份闪存的副本，网页版不会。",
+    "Connect a USB-A to USB-A cable from the board's upper USB 3.0 port to the computer. The "
+    "USB-C port only supplies power.":
+        "用 USB-A 转 USB-A 数据线把开发板上方的 USB 3.0 接口连接到电脑。USB-C 接口只用于供电。",
+    "Hold the Maskrom button and plug the power supply into the USB-C port.":
+        "按住 Maskrom 按键，在 USB-C 接口接上电源。",
+    "Roxora Imager writes the whole image to the eMMC, from its first sector. Everything on the "
+    "eMMC is replaced: the partition table, the bootloader and any system installed there.":
+        "Roxora Imager 从 eMMC 的第一个扇区开始写入整个映像。eMMC 上的全部内容都会被替换："
+        "分区表、引导程序以及装在上面的任何系统。",
+    "Hold the Maskrom button and connect the board's USB-C port to the computer.":
+        "按住 Maskrom 按键，把开发板的 USB-C 接口连接到电脑。",
+    "Roxora Imager does not write this board over USB yet. Writing the image to the eMMC in "
+    "Maskrom mode replaces everything on it, the maker's system included.":
+        "Roxora Imager 还不能通过 USB 写入这块开发板。在 Maskrom 模式下把映像写入 eMMC，"
+        "会替换上面的全部内容，包括厂商的系统。",
+    "Unplug the board from power. It has no Maskrom button.": "断开开发板电源。这块开发板没有 Maskrom 按键。",
+    "Connect the USB-C port marked OTG+DP to the computer.": "把标有 OTG+DP 的 USB-C 接口连接到电脑。",
+    "Short the two pads marked MSK, under the RK3576 silkscreen, and power the board on.":
+        "短接 RK3576 丝印下方标有 MSK 的两个焊盘，然后给开发板上电。",
+    "The TaishanPi 3M from above, with the two MSK pads under the RK3576 silkscreen circled, "
+    "and a close-up of them":
+        "从上方拍摄的 TaishanPi 3M，RK3576 丝印下方的两个 MSK 焊盘已圈出，旁边是它们的特写",
+    "There is no one way. How a board goes into Maskrom mode, and where its UEFI firmware goes, "
+    "depend on the board: see its maker's documentation and the firmware's own instructions. "
+    "Roxora Imager writes this image to a drive in the computer, such as an SD card or USB "
+    "drive, not to the board over USB.":
+        "没有统一的方法。开发板如何进入 Maskrom 模式、UEFI 固件写到哪里，都取决于开发板本身："
+        "请参阅厂商的文档和固件自己的说明。Roxora Imager 把这个映像写到电脑上的存储设备，例如 "
+        "SD 卡或 U 盘，而不是通过 USB 写入开发板。",
     "Command line images have no desktop. GNOME images start Ubuntu's GNOME desktop: the "
     "minimal one is Ubuntu's <code>ubuntu-desktop-minimal</code> (the desktop, Firefox and the "
     "basic tools), the other the full <code>ubuntu-desktop</code> with the office and media "
